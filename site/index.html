@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qadam ENT</title>
+<meta name="claude:search" content="Qadam ENT — ҰБТ-ға (ЕНТ) дайындалуға арналған қазақ тіліндегі оқу платформасы: математика, Қазақстан тарихы және информатика. Оқушы тақырыптық тесттер мен толық байқау ҰБТ тапсырады, қателерін қайталайды, нәтиже графиктері мен рейтингті көреді. Қою көк түсті, карточкалы EdTech дашборд.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4f6fb,#0a1020);--card:light-dark(#ffffff,#121a2e);--ink:light-dark(#0b1630,#e8edf8);--mute:light-dark(#5b6782,#9aa6c2);
+ --line:light-dark(#e3e8f2,#223050);--navy:#0b1b3f;--navy2:#13285a;--acc:#2f6bff;--acc2:light-dark(#e8efff,#1a2b57);
+ --ok:#16a34a;--okbg:light-dark(#e7f7ec,#0f2c1a);--bad:#dc2626;--badbg:light-dark(#fdecec,#361414);--warn:#ea7a0c;--warnbg:light-dark(#fff3e6,#3a240c);--gray:light-dark(#e9edf4,#1d2740)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.02em}h2{font-size:22px;letter-spacing:-.01em}h3{font-size:17px}
+a{color:var(--acc)}button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{background:var(--navy);color:#dfe6ff;padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.01em}
+.brand i{width:34px;height:34px;border-radius:10px;background:var(--acc);display:grid;place-items:center;font-style:normal;font-size:16px}
+.brand small{display:block;font-weight:500;font-size:12px;color:#9fb0dd}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#c9d4f5;text-decoration:none;font-weight:500;font-size:15px}
+.nav a:hover{background:var(--navy2);color:#fff}.nav a.on{background:var(--acc);color:#fff}
+.nav svg{width:18px;height:18px;flex:none}
+.nav .grp{font-size:12px;color:#7f90c0;padding:14px 12px 4px}
+.side .me{margin-top:auto;padding:12px;border-radius:12px;background:var(--navy2);font-size:13px;color:#b9c6ee}
+.main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1240px;width:100%}
+.top{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:fixed;inset:0 auto 0 0;width:270px;z-index:50;transform:translateX(-100%);transition:transform .2s}.side.open{transform:none;box-shadow:0 0 0 100vmax #0007}
+ .top{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;padding:10px 16px}.top button{background:none;border:0;color:#fff;width:44px;height:44px;font-size:22px}.top b{font-weight:800}
+ .main{padding-top:18px}}
+</style>
+<div class="app">
+ <aside class="side" id="side">
+  <div class="brand"><i>Q</i><div>Qadam ENT<small>Әр қадам — жоғары нәтижеге!</small></div></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="me" id="me">Жүктелуде…</div>
+ </aside>
+ <div>
+  <div class="top"><button id="menu" aria-label="Мәзір">☰</button><b>Qadam ENT</b></div>
+  <main class="main" id="view"><p id="boot">Сұрақтар базасы жүктелуде… <span id="bootp"></span></p></main>
+ </div>
+</div>
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 2px #0b16300a}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.mute{color:var(--mute)}.small{font-size:13px}.big{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid transparent;background:var(--acc);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}.btn.soft{background:var(--acc2);color:var(--acc)}.btn.navy{background:var(--navy)}.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:var(--gray);font-size:12px;font-weight:600;color:var(--mute)}
+.chip.a{background:var(--okbg);color:var(--ok)}.chip.b{background:var(--warnbg);color:var(--warn)}.chip.c{background:var(--badbg);color:var(--bad)}.chip.acc{background:var(--acc2);color:var(--acc)}
+.bar{height:8px;border-radius:99px;background:var(--gray);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.hero{background:var(--navy);color:#fff;border-radius:20px;padding:26px clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-bottom:18px}
+.hero .mute{color:#a9b8e6}.hero .stat{background:var(--navy2);border-radius:14px;padding:12px 14px}.hero .stat b{display:block;font-size:24px;line-height:1.2}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.subj{border-top:4px solid var(--acc)}.subj.math{border-top-color:#2f6bff}.subj.hist{border-top-color:#c2410c}.subj.inf{border-top-color:#0e9f6e}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px}.kv b{text-align:right}
+input[type=text],input[type=number],input[type=date],select,textarea{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px;width:100%}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.tabs button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px}.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.list{display:grid;gap:10px}
+.empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+.note{font-size:13px;color:var(--mute);border-left:3px solid var(--acc);padding:4px 0 4px 10px;margin:10px 0}
+details.sec{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px}details.sec>summary{cursor:pointer;padding:16px 18px;font-weight:700;display:flex;justify-content:space-between;gap:10px;align-items:center;list-style:none}details.sec>summary::-webkit-details-marker{display:none}
+details.sec[open]>summary{border-bottom:1px solid var(--line)}.secbody{padding:16px 18px}
+.formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin:10px 0}.formulas div{background:var(--acc2);border-radius:10px;padding:10px;overflow-x:auto;text-align:center}
+.topic{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+@media(max-width:600px){.topic{grid-template-columns:1fr auto}.topic .bar{display:none}}
+table.t{border-collapse:collapse;width:100%;font-size:14px}table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;text-align:left}table.t th{background:var(--acc2)}
+pre.code{background:light-dark(#0f1b38,#060b18);color:#e6ecff;padding:14px 16px;border-radius:12px;font:14px/1.5 "JetBrains Mono",monospace;margin:10px 0}
+.heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.heat div{border-radius:10px;padding:10px;font-size:13px;font-weight:600;min-height:64px}
+.h-g{background:var(--okbg);color:var(--ok)}.h-y{background:var(--warnbg);color:var(--warn)}.h-r{background:var(--badbg);color:var(--bad)}.h-n{background:var(--gray);color:var(--mute)}
+.lb{display:grid;grid-template-columns:44px 40px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px}.lb.me{background:var(--acc2)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.ach{display:flex;gap:12px;align-items:center;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}.ach .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--gray);font-weight:800;color:var(--mute)}.ach.got .ic{background:var(--acc);color:#fff}.ach:not(.got){opacity:.65}
+</style>
+<style>
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media(max-width:980px){.exam{grid-template-columns:1fr}.exam .navp{order:-1}}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.timer{font:700 22px/1 "JetBrains Mono",monospace;padding:10px 14px;border-radius:12px;background:var(--navy);color:#fff}.timer.low{background:var(--bad)}
+.qtext{font-size:17px;margin:8px 0 14px}
+.ctx{background:var(--acc2);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:15px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);margin-bottom:8px;min-height:48px}
+.opt .l{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--gray);font-weight:700;font-size:14px}
+.opt.multi .l{border-radius:6px}
+.opt:hover{border-color:var(--acc)}.opt.sel{border-color:var(--acc);background:var(--acc2)}.opt.sel .l{background:var(--acc);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .l{background:var(--ok);color:#fff}.opt.wrong{border-color:var(--bad);background:var(--badbg)}.opt.wrong .l{background:var(--bad);color:#fff}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.mrow .ch{display:flex;gap:6px}.mrow .ch button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700}.mrow .ch button.sel{background:var(--acc);border-color:var(--acc);color:#fff}
+.mrow .ch button.right{background:var(--ok);border-color:var(--ok);color:#fff}.mrow .ch button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.navp{position:sticky;top:16px}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin:10px 0}
+.nums button{height:40px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;position:relative}
+.nums button.ans{background:var(--acc2);border-color:var(--acc);color:var(--acc)}.nums button.cur{outline:2px solid var(--navy);outline-offset:1px}.nums button.flag::after{content:"";position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.nums button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.nums button.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.expl{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--gray);font-size:15px}
+.modal{position:fixed;inset:0;background:#0b1630aa;display:grid;place-items:center;z-index:100;padding:16px}.modal .card{max-width:460px;width:100%}
+.chat{display:grid;gap:10px;margin:14px 0}.msg{padding:12px 14px;border-radius:14px;white-space:pre-wrap;max-width:90%}.msg.u{background:var(--acc);color:#fff;justify-self:end}.msg.a{background:var(--card);border:1px solid var(--line)}
+.chartbox svg{width:100%;height:240px;display:block}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;z-index:120;font-weight:600}
+.big-score{font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.order{display:grid;gap:8px}.order div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
